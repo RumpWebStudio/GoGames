@@ -1,0 +1,134 @@
+.about {
+
+    padding: 100px 0px 107px 0px;
+
+    &__container {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 76px;
+    }
+
+    &__background {
+        position: absolute;
+        top: -370px;
+        right: -300px;
+    }
+
+    &__image {
+        margin-left: -50px;
+
+        transform: translateX(-100%);
+        opacity: 0;
+        transition: all 0.6s linear 0s;
+
+    }
+
+    &__content-decor {
+        position: absolute;
+        top: 400px;
+    }
+
+    &__subtitle {
+        margin-bottom: 30px;
+
+        transform: translateX(100%);
+        opacity: 0;
+        transition: all 0.6s linear 0s;
+
+        @include subtitle()
+    }
+
+    &__title {
+        margin-bottom: 25px;
+
+        transform: translateX(100%);
+        opacity: 0;
+        transition: all 0.6s linear 0s;
+
+        @include t700()
+    }
+
+    &__text {
+        margin-bottom: 29px;
+
+        transform: translateX(100%);
+        opacity: 0;
+        transition: all 0.6s linear 0s;
+    }
+
+    &__button {
+        transform: translateX(100%);
+        opacity: 0;
+        transition: all 0.6s linear 0s;
+    }
+}
+
+.about__image._active,
+.about__subtitle._active,
+.about__title._active,
+.about__text._active,
+.about__button._active {
+    opacity: 1;
+    transform: translate(0px, 0px);
+}
+
+/* ============================================================================== */
+
+@media (max-width: 1250px) {
+    .about {
+        &__container {
+            flex-direction: column-reverse;
+            text-align: center;
+        }
+
+        &__button {
+            margin: 0px auto;
+        }
+
+        &__image img {
+            max-width: 100%;
+        }
+        
+        &__image {
+            margin: 0px auto;
+        }
+
+        &__content-decor {
+            top: 400px;
+            left: 120px;
+        }
+
+        &__background {
+            top: -370px;
+            right: -250px;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .about {
+        &__title {
+            font-size: 60px;
+        }
+    }
+}
+
+@media (max-width: 528px) {
+    .about {
+
+        padding: 50px 0px 57px 0px;
+
+        &__subtitle {
+            font-size: 18px;
+        }
+
+        &__title {
+            font-size: 50px;
+        }
+
+        &__text {
+            font-size: 16px;
+        }
+    }
+}

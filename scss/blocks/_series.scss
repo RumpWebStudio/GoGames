@@ -1,0 +1,121 @@
+.series {
+
+    background: url(../images/series/background-image.png) 0 0/cover no-repeat;
+    padding: 30px 0px 100px 0px;
+
+    &__container {
+        display: flex;
+        align-items: center;
+    }
+
+    &__subtitle {
+        margin-bottom: 30px;
+
+        transform: translateX(-100%);
+        opacity: 0;
+        transition: all 0.6s linear 0s;
+
+        @include subtitle()
+    }
+
+    &__title {
+        margin-bottom: 25px;
+
+        transform: translateX(-100%);
+        opacity: 0;
+        transition: all 0.6s linear 0s;
+
+        @include t700()
+    }
+
+    &__text {
+        max-width: 518px;
+        margin-bottom: 30px;
+
+        transform: translateX(-100%);
+        opacity: 0;
+        transition: all 0.6s linear 0s;
+    }
+
+    &__image {
+        margin-right: -100px;
+        max-width: 100%;
+
+        transform: translateX(100%);
+        opacity: 0;
+        transition: all 0.6s linear 0s;
+    }
+
+    &__button {
+        transform: translateX(-100%);
+        opacity: 0;
+        transition: all 0.6s linear 0s;
+    }
+}
+
+.series__subtitle._active,
+.series__title._active,
+.series__text._active,
+.series__image._active,
+.series__button._active {
+    opacity: 1;
+    transform: translate(0px, 0px);
+}
+
+/* ============================================================================== */
+
+@media (max-width: 1250px) {
+    .series {
+        &__container {
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        &__text {
+            margin: 0px auto 30px auto;
+        }
+
+        &__button {
+            margin: 0px auto;
+        }
+
+        &__image img {
+            max-width: 100%;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .series {
+        &__title {
+            font-size: 60px;
+        }
+    }
+}
+
+@media (max-width: 528px) {
+    .series {
+        
+        padding: 100px 0px;
+        
+        &__subtitle {
+            font-size: 18px;
+        }
+
+        &__title {
+            font-size: 50px;
+        }
+
+        &__text {
+            font-size: 16px;
+        }
+
+        &__button {
+            margin-bottom: 20px;
+        }
+
+        &__image {
+            margin: 0px auto;
+        }
+    }
+}
